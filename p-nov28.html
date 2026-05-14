@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mexico 2028 &mdash; Planning</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --ink:#141210;--cream:#F7F2E8;--warm:#EDE6D6;--sand:#D9CEBA;
+  --rust:#B84A28;--rust-lt:#D4613D;--gold:#C8923A;--gold-lt:#E0AE5A;
+  --teal:#1E6E6E;--teal-lt:#2A9494;--mist:#8A8070;--white:#FDFAF5;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--ink);color:var(--ink);overflow-x:hidden;}
+*,*::before,*::after{box-sizing:border-box;}
+
+
+
+/* HERO */
+.hero{position:relative;min-height:94vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+.hero-bg-host{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 15%,rgba(200,146,58,0.14) 0%,transparent 50%),radial-gradient(ellipse at 15% 85%,rgba(30,110,110,0.16) 0%,transparent 50%),linear-gradient(155deg,#1A1410 0%,#0D1515 55%,#1A1210 100%);}
+.hero-bg-guest{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 20%,rgba(184,74,40,0.18) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(200,146,58,0.13) 0%,transparent 50%),linear-gradient(155deg,#0E0C0A 0%,#1A100A 55%,#0A1212 100%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);}
+.hero-content{position:relative;z-index:2;padding:0 5vw 5rem;max-width:1000px;}
+.hero-eyebrow{font-size:0.6rem;font-weight:500;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem;}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--gold);opacity:0.5;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,8vw,7rem);font-weight:400;line-height:0.92;color:var(--white);margin-bottom:1.6rem;letter-spacing:-0.02em;}
+.hero-title em{font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.35);}
+.hero-title .gold{color:var(--gold);}
+.hero-sub{font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.42);line-height:1.75;max-width:500px;margin-bottom:2.5rem;letter-spacing:0.02em;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.pill{font-size:0.58rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;padding:0.32rem 0.85rem;border-radius:20px;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.03);}
+.pill.gold{border-color:var(--gold);color:var(--gold);background:rgba(200,146,58,0.08);}
+.pill.teal{border-color:var(--teal-lt);color:var(--teal-lt);background:rgba(30,110,110,0.08);}
+.pill.rust{border-color:var(--rust-lt);color:var(--rust-lt);background:rgba(184,74,40,0.08);}
+.hero-scroll{position:absolute;bottom:2rem;right:4vw;z-index:2;display:flex;align-items:center;gap:0.6rem;font-size:0.52rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.18);}
+.scroll-bar{width:36px;height:1px;background:rgba(255,255,255,0.12);overflow:hidden;position:relative;}
+.scroll-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);animation:slide 2.2s ease-in-out infinite;}
+@keyframes slide{0%{left:-100%}100%{left:100%}}
+
+/* LAYOUT */
+.s-cream{background:var(--cream);}
+.s-warm{background:var(--warm);}
+.s-dark{background:#1A1610;}
+.s-ink{background:var(--ink);}
+.s-teal{background:#0C1C1C;}
+.wrap{max-width:1200px;margin:0 auto;padding:4rem 5vw;}
+.wrap-sm{max-width:800px;margin:0 auto;padding:4rem 5vw;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;}
+@media(max-width:900px){.two-col,.three-col{grid-template-columns:1fr;}}
+
+/* TYPOGRAPHY */
+.s-label{font-size:0.58rem;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;color:var(--rust);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.6rem;}
+.s-label::before{content:'';width:20px;height:1px;background:var(--rust);opacity:0.6;}
+.s-label.gold{color:var(--gold);}
+.s-label.gold::before{background:var(--gold);}
+.s-label.teal{color:var(--teal-lt);}
+.s-label.teal::before{background:var(--teal-lt);}
+.s-label.white{color:rgba(255,255,255,0.4);}
+.s-label.white::before{background:rgba(255,255,255,0.3);}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;line-height:1.15;color:var(--ink);margin-bottom:0.6rem;}
+.s-title.white{color:var(--white);}
+.s-title em{font-style:italic;color:var(--rust);}
+.s-title .gold{color:var(--gold);}
+.s-body{font-size:0.88rem;font-weight:300;line-height:1.8;color:var(--mist);max-width:620px;margin-bottom:2.5rem;}
+.s-body.white{color:rgba(255,255,255,0.45);}
+.divider{width:40px;height:2px;background:var(--rust);margin:0.8rem 0 1.5rem;}
+.divider.gold{background:var(--gold);}
+.divider.teal{background:var(--teal);}
+.section-rule{border:none;border-top:1px solid var(--sand);margin:0;}
+
+/* STAT STRIP */
+.stat-strip{background:var(--rust);padding:1rem 5vw;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;}
+.stat-strip-label{font-size:0.55rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-right:0.5rem;}
+.stat-pill{font-size:0.6rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;padding:0.28rem 0.8rem;border:1px solid rgba(255,255,255,0.25);border-radius:20px;color:rgba(255,255,255,0.85);}
+
+/* SCORECARD */
+.score-table{width:100%;border-collapse:collapse;font-size:0.8rem;}
+.score-table thead th{font-size:0.58rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;padding:0.7rem 1rem;text-align:left;border-bottom:2px solid var(--sand);color:var(--mist);}
+.score-table thead th.pv{color:var(--teal);background:rgba(30,110,110,0.04);}
+.score-table thead th.mz{color:#8B4513;background:rgba(139,69,19,0.04);}
+.score-table tbody td{padding:0.7rem 1rem;border-bottom:1px solid rgba(217,206,186,0.5);vertical-align:top;line-height:1.5;font-size:0.78rem;color:#3A3028;}
+.score-table tbody td.crit{font-size:0.62rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6A5040;width:18%;white-space:nowrap;}
+.score-table tbody td.pv-cell{background:rgba(30,110,110,0.03);}
+.score-table tbody td.mz-cell{background:rgba(139,69,19,0.03);}
+.score-table tbody tr:last-child td{border-bottom:none;font-weight:600;font-size:0.85rem;}
+.tick{color:var(--teal);font-weight:700;margin-right:0.25rem;}
+.warn{color:var(--gold);font-weight:700;margin-right:0.25rem;}
+.cross{color:var(--rust);font-weight:700;margin-right:0.25rem;}
+
+/* PROPERTY CARDS */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;}
+.prop-card{background:var(--white);border-radius:6px;padding:1.2rem 1.3rem;border-left:3px solid var(--teal);box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+.prop-card.gold-card{border-left-color:var(--gold);}
+.prop-card.rust-card{border-left-color:var(--rust);}
+.prop-card.mz-card{border-left-color:#8B4513;}
+.prop-card.dark-card{background:rgba(255,255,255,0.04);border-left-color:var(--gold);box-shadow:none;}
+.prop-tier{font-size:0.52rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--mist);margin-bottom:0.2rem;}
+.prop-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:500;color:var(--ink);margin-bottom:0.15rem;}
+.prop-name.white{color:var(--white);}
+.prop-specs{font-size:0.65rem;font-weight:500;letter-spacing:0.05em;color:var(--teal);margin-bottom:0.5rem;}
+.prop-specs.gold{color:var(--gold-lt);}
+.prop-specs.mz{color:#B06030;}
+.prop-desc{font-size:0.75rem;line-height:1.6;color:#4A3A2A;margin-bottom:0.7rem;}
+.prop-desc.white{color:rgba(255,255,255,0.55);}
+.prop-tags{display:flex;flex-wrap:wrap;gap:0.25rem;margin-bottom:0.6rem;}
+.prop-tag{font-size:0.5rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.15rem 0.5rem;background:var(--warm);color:#6A5040;border-radius:2px;}
+.prop-tag.dark{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);}
+.prop-link{font-size:0.6rem;letter-spacing:0.06em;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(30,110,110,0.3);}
+.prop-link.gold{color:var(--gold);border-bottom-color:rgba(200,146,58,0.3);}
+
+/* DETAIL LIST */
+.detail-list{display:flex;flex-direction:column;gap:0.6rem;}
+.detail-item{display:flex;align-items:flex-start;gap:0.7rem;font-size:0.8rem;line-height:1.55;color:#3A3028;}
+.detail-item.white{color:rgba(255,255,255,0.65);}
+.d-dot{width:5px;height:5px;border-radius:50%;background:var(--rust);flex-shrink:0;margin-top:0.45rem;}
+.d-dot.gold{background:var(--gold);}
+.d-dot.teal{background:var(--teal-lt);}
+.d-dot.white{background:rgba(255,255,255,0.3);}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:0.5rem;}
+.check-item{display:flex;align-items:flex-start;gap:0.7rem;font-size:0.78rem;line-height:1.5;color:#3A3028;}
+.check-box{width:15px;height:15px;border-radius:3px;border:1.5px solid var(--sand);flex-shrink:0;margin-top:1px;}
+.check-box.dark{border-color:rgba(255,255,255,0.2);}
+
+/* INFO BOX */
+.info-box{background:var(--white);border-radius:6px;padding:1.2rem 1.4rem;border-top:2px solid var(--gold);}
+.info-box.dark{background:rgba(255,255,255,0.04);border-top-color:var(--rust);}
+.info-box.teal{background:rgba(30,110,110,0.08);border-top-color:var(--teal-lt);}
+.info-box-label{font-size:0.55rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;}
+.info-box-label.rust{color:var(--rust-lt);}
+.info-box-label.teal{color:var(--teal-lt);}
+.info-box-text{font-family:'Playfair Display',serif;font-size:0.95rem;font-style:italic;line-height:1.65;color:var(--ink);}
+.info-box-text.white{color:rgba(255,255,255,0.8);}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;}
+.timeline-item{display:grid;grid-template-columns:90px 1px 1fr;gap:0 1.5rem;padding-bottom:1.5rem;}
+.timeline-item:last-child{padding-bottom:0;}
+.t-time{font-family:'Playfair Display',serif;font-size:0.95rem;font-style:italic;color:var(--gold);text-align:right;padding-top:0.1rem;}
+.t-line{position:relative;background:rgba(200,146,58,0.2);}
+.t-line::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--gold);border:2px solid #1A1610;}
+.t-title{font-size:0.82rem;font-weight:600;color:var(--white);margin-bottom:0.3rem;}
+.t-desc{font-size:0.75rem;line-height:1.6;color:rgba(255,255,255,0.45);}
+
+/* BUDGET TABLE */
+.budget-table{width:100%;border-collapse:collapse;}
+.budget-table tr{display:flex;justify-content:space-between;align-items:baseline;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.78rem;}
+.budget-table tr:last-child{border-bottom:none;border-top:1px solid rgba(255,255,255,0.15);padding-top:0.8rem;}
+.b-label{color:rgba(255,255,255,0.55);font-weight:300;}
+.b-val{color:var(--gold);font-weight:500;font-size:0.82rem;}
+.b-total-label{color:var(--white);font-weight:500;font-size:0.85rem;}
+.b-total-val{color:var(--gold-lt);font-weight:600;font-size:1rem;}
+
+/* EXP GRID */
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.8rem;}
+.exp-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:5px;padding:0.9rem 1rem;}
+.exp-label{font-size:0.52rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.3rem;}
+.exp-desc{font-size:0.72rem;line-height:1.55;color:rgba(255,255,255,0.5);}
+
+/* VERDICT */
+.verdict{background:var(--rust);border-radius:6px;padding:1.5rem 1.8rem;margin-top:1.5rem;}
+.verdict-label{font-size:0.55rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:0.5rem;}
+.verdict-text{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;line-height:1.65;color:rgba(255,255,255,0.9);}
+
+/* FEATURE CARDS (guest) */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+.feature-card{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:transform 0.25s,box-shadow 0.25s;}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.12);}
+.fc-top{height:6px;background:var(--teal);}
+.fc-top.gold{background:var(--gold);}
+.fc-top.rust{background:var(--rust);}
+.fc-body{padding:1.2rem 1.3rem;}
+.fc-icon{font-size:1.6rem;margin-bottom:0.6rem;display:block;}
+.fc-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:500;color:var(--ink);margin-bottom:0.35rem;}
+.fc-text{font-size:0.75rem;line-height:1.65;color:var(--mist);font-weight:300;}
+
+/* CELEBRATION BAND */
+.celebration-band{background:var(--ink);padding:4rem 5vw;text-align:center;position:relative;overflow:hidden;}
+.celebration-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(200,146,58,0.1) 0%,transparent 65%);}
+.celebration-band-content{position:relative;z-index:1;}
+.celebration-band h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:400;color:var(--white);margin-bottom:0.8rem;line-height:1.2;}
+.celebration-band h2 em{font-style:italic;color:var(--gold);}
+.celebration-band p{font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.75;max-width:540px;margin:0 auto 2rem;}
+.celebration-items{display:flex;justify-content:center;flex-wrap:wrap;gap:0.6rem;max-width:700px;margin:0 auto;}
+.celebration-item{background:rgba(200,146,58,0.1);border:1px solid rgba(200,146,58,0.25);border-radius:24px;padding:0.5rem 1.2rem;font-size:0.7rem;color:var(--gold-lt);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;}
+.faq-item{border-bottom:1px solid var(--sand);padding:1.1rem 0;}
+.faq-item:first-child{border-top:1px solid var(--sand);}
+.faq-q{font-size:0.85rem;font-weight:500;color:var(--ink);margin-bottom:0.4rem;}
+.faq-a{font-size:0.78rem;font-weight:300;line-height:1.7;color:var(--mist);}
+
+/* FOOTER */
+.site-footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.06);padding:2rem 5vw;display:flex;align-items:center;justify-content:space-between;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:0.9rem;color:rgba(255,255,255,0.25);}
+.footer-brand span{color:var(--gold);}
+.footer-note{font-size:0.6rem;letter-spacing:0.12em;color:rgba(255,255,255,0.15);text-transform:uppercase;}
+</style>
+</head>
+<body>
+<!-- ═══ HOST PAGE ═══ -->
+
+
+  <div class="hero">
+    <div class="hero-bg-host"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Host Planning View</div>
+      <h1 class="hero-title">Mexico<br><em>November</em><br><span class="gold">2028</span></h1>
+      <p class="hero-sub">Full destination comparison, specific properties, celebration night details, and budget breakdown. Everything needed to make the call.</p>
+      <div class="hero-pills">
+        <div class="pill gold">7 Couples + 2 Singles</div>
+        <div class="pill teal">5&ndash;7 Nights</div>
+        <div class="pill">Private Villa or Buyout</div>
+        <div class="pill">Direct YYC + YOW</div>
+        <div class="pill">November 2028</div>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll <div class="scroll-bar"></div></div>
+  </div>
+
+  <div class="stat-strip">
+    <span class="stat-strip-label">Must-haves:</span>
+    <span class="stat-pill">16 en-suite rooms</span>
+    <span class="stat-pill">Private pool + hot tub</span>
+    <span class="stat-pill">On-premise chef</span>
+    <span class="stat-pill">Beach access</span>
+    <span class="stat-pill">Nightlife within 30 min</span>
+    <span class="stat-pill">Direct YYC flight</span>
+    <span class="stat-pill">YOW accessible</span>
+    <span class="stat-pill">Group excursions</span>
+    <span class="stat-pill">Tiered room pricing</span>
+    <span class="stat-pill">Great food</span>
+  </div>
+
+  <!-- SCORECARD -->
+  <div class="s-cream">
+    <div class="wrap">
+      <div class="s-label">The Decision</div>
+      <h2 class="s-title">Two Destinations.<br><em>Very Different Trips.</em></h2>
+      <div class="divider"></div>
+      <p class="s-body">Puerto Vallarta / Punta Mita hits every criteria without qualification. Manzanillo is cheaper, more authentic, and your local contact transforms it &mdash; but nightlife is genuinely thin and Ottawa guests must connect. Full comparison below.</p>
+      <div style="overflow-x:auto;">
+        <table class="score-table">
+          <thead><tr><th>Criteria</th><th class="pv">Puerto Vallarta / Punta Mita</th><th class="mz">Manzanillo</th></tr></thead>
+          <tbody>
+            <tr><td class="crit">16 En-suite Rooms</td><td class="pv-cell"><span class="tick">&#10003;</span>Deep inventory. Main villa + casita splits common. Tiered pricing built in.</td><td class="mz-cell"><span class="warn">~</span>La Querencia caps at 15. Two-villa configuration needed.</td></tr>
+            <tr><td class="crit">Pool + Hot Tub</td><td class="pv-cell"><span class="tick">&#10003;</span>Heated infinity pools and jacuzzis standard at this price point.</td><td class="mz-cell"><span class="tick">&#10003;</span>La Querencia + La Punta properties both have pools and jacuzzis.</td></tr>
+            <tr><td class="crit">Chef / Catering</td><td class="pv-cell"><span class="tick">&#10003;</span>Private chef + butler included in villa rate. 2&ndash;3 meals/day. Groceries at cost.</td><td class="mz-cell"><span class="tick">&#10003;</span>Cook staff included. Up to 3 meals/day. ~$18&ndash;20 USD/person/day groceries.</td></tr>
+            <tr><td class="crit">Beach Access</td><td class="pv-cell"><span class="tick">&#10003;</span>Punta Mita: private beach club included. PV: beach clubs 5&ndash;10 min from villas.</td><td class="mz-cell"><span class="tick">&#10003;</span>La Punta: private gated beach club. La Querencia: beach cove 5-min walk.</td></tr>
+            <tr><td class="crit">Nightlife</td><td class="pv-cell"><span class="tick">&#10003;</span>PV Romantic Zone: DJ beach clubs, cocktail bars, late nights. 15&ndash;45 min away.</td><td class="mz-cell"><span class="cross">&#10007;</span>Limited: beach bars, one nightclub (Gran Festivall). No DJ beach club scene.</td></tr>
+            <tr><td class="crit">Direct YYC</td><td class="pv-cell"><span class="tick">&#10003;</span>WestJet / Air Canada year-round. ~4 hrs.</td><td class="mz-cell"><span class="tick">&#10003;</span>WestJet seasonal direct. ~5 hrs. Verify 2028 schedule closer to booking.</td></tr>
+            <tr><td class="crit">YOW Flight</td><td class="pv-cell"><span class="tick">&#10003;</span>Porter Airlines direct YOW&rarr;PVR. 6x/week. ~5h 50m. No connection.</td><td class="mz-cell"><span class="cross">&#10007;</span>No direct. Connect via YYZ or YYC. ~10 hrs total. Real friction.</td></tr>
+            <tr><td class="crit">Excursions</td><td class="pv-cell"><span class="tick">&#10003;</span>Whale watching, Marietas Islands, ATV, fishing, mezcal tastings, Sayulita, golf.</td><td class="mz-cell"><span class="tick">&#10003;</span>World-class sportfishing, ATV, snorkelling, golf, whale watching (Dec+). Local guide = insider access.</td></tr>
+            <tr><td class="crit">Local Contact</td><td class="pv-cell"><span class="warn">~</span>Villa concierge fills this role. No personal contact on the ground.</td><td class="mz-cell"><span class="tick">&#10003;</span>Significant advantage. Opens doors no tour operator can.</td></tr>
+            <tr><td class="crit">Food Scene</td><td class="pv-cell"><span class="tick">&#10003;</span>One of Mexico's best dining cities. Acre, Flora Farms, Romantic Zone. Plus in-villa chef.</td><td class="mz-cell"><span class="tick">&#10003;</span>Pacific seafood is exceptional. Less variety than PV but genuine and outstanding quality.</td></tr>
+            <tr><td class="crit">Score</td><td class="pv-cell" style="color:var(--teal);">9 / 10 criteria fully met</td><td class="mz-cell" style="color:#8B4513;">7 / 10 &mdash; nightlife and YOW are real gaps</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict">
+        <div class="verdict-label">Bottom Line</div>
+        <div class="verdict-text">If nightlife is a core expectation for the group on multiple evenings, Puerto Vallarta is the right call &mdash; it hits everything cleanly. If the group is primarily villa-focused and the local contact's value is high, Manzanillo at significantly lower cost could produce a more memorable and authentic trip. Present both options to the group with the budget numbers &mdash; the CAD gap may settle it quickly.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-rule">
+
+  <!-- PV PROPERTIES -->
+  <div class="s-warm">
+    <div class="wrap">
+      <div class="s-label teal">Option A &mdash; Puerto Vallarta / Punta Mita</div>
+      <h2 class="s-title"><em>Properties</em></h2>
+      <div class="divider teal"></div>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-tier">&#9733; Primary &mdash; Mismaloya, Puerto Vallarta</div>
+          <div class="prop-name">Villa Magnifico</div>
+          <div class="prop-specs">10BR &middot; 16 bathrooms &middot; Sleeps 20 &middot; 25,000 sqft</div>
+          <div class="prop-desc">Sprawling mountainside estate, panoramic ocean and jungle views. Every room en-suite with private terrace. Heated infinity pool, jacuzzi, game room, gym, theater. Staff of 7 including private chef (3 meals/day). Tiered bedroom pricing available &mdash; natural cost split for your group. Note: music off by midnight per local bylaw.</div>
+          <div class="prop-tags"><span class="prop-tag">Heated infinity pool</span><span class="prop-tag">Jacuzzi</span><span class="prop-tag">Chef 3 meals</span><span class="prop-tag">Game room</span><span class="prop-tag">Tiered pricing</span></div>
+          <div style="font-size:0.7rem;color:var(--rust);margin-bottom:0.5rem;">Nov high season ~$2,500&ndash;4,000 USD/night</div>
+          <a href="https://villaexperience.com/properties/villa-magnifico/" class="prop-link" target="_blank">villaexperience.com</a>
+        </div>
+        <div class="prop-card gold-card">
+          <div class="prop-tier">Option &mdash; Punta Mita, Kupuri Estates</div>
+          <div class="prop-name">Casa Querencia</div>
+          <div class="prop-specs">7BR &middot; Sleeps 18 &middot; Beachfront &middot; Beach club access</div>
+          <div class="prop-desc">Largest estate on Kupuri Beach. Two pools (cocktail + infinity), jacuzzi, fire pit, pickleball court, full staff including butler and chef. Access to both Kupuri and Pac&iacute;fico beach clubs, 2 Jack Nicklaus courses, tennis. Casita suite creates a natural lower-cost tier. Quiet after 10pm.</div>
+          <div class="prop-tags"><span class="prop-tag">Beachfront</span><span class="prop-tag">2 pools + jacuzzi</span><span class="prop-tag">Butler + chef</span><span class="prop-tag">Golf access</span></div>
+          <a href="https://agavevillas.com/property/casa-querencia/" class="prop-link gold" target="_blank">agavevillas.com</a>
+        </div>
+        <div class="prop-card rust-card">
+          <div class="prop-tier">All-inclusive Buyout &mdash; Punta de Mita</div>
+          <div class="prop-name">Imanta Resort</div>
+          <div class="prop-specs">16 suites &middot; 25 acres &middot; Buyout marketed &middot; Pricing on request</div>
+          <div class="prop-desc">Only 16 suites &mdash; exactly your group size. Between ocean and mountains, operates like a private club. Buyout format is explicitly part of how they host groups. Most promising all-inclusive buyout candidate. Contact directly for November 2028 availability and full buyout rate.</div>
+          <div class="prop-tags"><span class="prop-tag">16 suites = exact fit</span><span class="prop-tag">Buyout marketed</span><span class="prop-tag">All-inclusive possible</span></div>
+          <a href="https://imantaresorts.com" class="prop-link" target="_blank">imantaresorts.com &mdash; contact direct</a>
+        </div>
+        <div class="prop-card gold-card">
+          <div class="prop-tier">Smaller AI Buyout &mdash; Punta de Mita</div>
+          <div class="prop-name">Casita Mia de Mita</div>
+          <div class="prop-specs">7&ndash;8 rooms &middot; Full AI: meals + alcohol + transfers &middot; ~$1,125 USD/room/night avg</div>
+          <div class="prop-desc">Genuinely all-inclusive: meals, alcohol, airport transfers in the rate. Beachfront, saltwater pool with swim-up bar, gourmet dinners nightly. 7&ndash;8 rooms &mdash; tight for a full group buyout but worth a direct enquiry. Full buyout for 7 nights: ~$76,500 CAD all-in for 16 guests. No food/alcohol surprises.</div>
+          <div class="prop-tags"><span class="prop-tag">Full AI &mdash; no extras</span><span class="prop-tag">Alcohol included</span><span class="prop-tag">Beachfront</span></div>
+          <a href="https://casitamia.com" class="prop-link gold" target="_blank">casitamia.com &mdash; enquire buyout</a>
+        </div>
+      </div>
+      <div class="info-box teal" style="margin-top:1.5rem;">
+        <div class="info-box-label teal">Booking Recommendation</div>
+        <div class="info-box-text">Book through Villa Experience (villaexperience.com) or Agave Villas (agavevillas.com) rather than direct or Airbnb. Specialist brokers handle chef, concierge, excursion coordination, and tiered room pricing in a single contract &mdash; right approach for a trip of this scale.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-rule">
+
+  <!-- MZ PROPERTIES -->
+  <div class="s-cream">
+    <div class="wrap">
+      <div class="s-label" style="color:#8B4513;">Option B &mdash; Manzanillo</div>
+      <h2 class="s-title"><em>Properties</em></h2>
+      <div class="divider" style="background:#8B4513;"></div>
+      <div class="prop-grid">
+        <div class="prop-card mz-card">
+          <div class="prop-tier">&#9733; Primary &mdash; Peninsula Santiago</div>
+          <div class="prop-name">Villa La Querencia</div>
+          <div class="prop-specs">7BR &middot; 8.5 bathrooms &middot; Sleeps 15 &middot; Above Las Hadas Resort</div>
+          <div class="prop-desc">Most-reviewed large villa in Manzanillo. Panoramic bay views, all rooms en-suite, king beds in 5 rooms. Cook staff for up to 3 meals daily (groceries extra). Pool, outdoor Mexican gazebo dining, beach cove 5-min walk. Caps at 15 guests &mdash; second unit required for group of 16.</div>
+          <div class="prop-tags"><span class="prop-tag">All en-suite</span><span class="prop-tag">Cook + housekeeping</span><span class="prop-tag">Bay views</span><span class="prop-tag">Pool</span></div>
+          <div style="font-size:0.7rem;color:var(--rust);margin-bottom:0.5rem;">Est. ~$600&ndash;900 USD/night &middot; Excellent guest reviews</div>
+          <a href="https://villalaquerencia.com" class="prop-link" target="_blank">villalaquerencia.com</a>
+        </div>
+        <div class="prop-card gold-card">
+          <div class="prop-tier">Second Unit &mdash; La Punta Gated Community</div>
+          <div class="prop-name">La Punta Community Villa</div>
+          <div class="prop-specs">5&ndash;6BR &middot; Private pool + jacuzzi &middot; Gated &middot; Private beach club</div>
+          <div class="prop-desc">Several villas within the exclusive La Punta gated community. Private pool, jacuzzi, cook + housekeeper, and access to La Punta's private beach club. Pairing with La Querencia creates a two-property configuration with a natural budget tier between properties.</div>
+          <div class="prop-tags"><span class="prop-tag">Private beach club</span><span class="prop-tag">Gated 24hr security</span><span class="prop-tag">Tennis courts</span></div>
+          <a href="https://lapuntavillas.com" class="prop-link gold" target="_blank">lapuntavillas.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-rule">
+
+  <!-- CHEF DETAILS -->
+  <div class="s-dark">
+    <div class="wrap">
+      <div class="s-label white">Food &amp; Logistics</div>
+      <h2 class="s-title white">How the Private <em>Chef Works</em></h2>
+      <div class="divider gold"></div>
+      <div class="two-col">
+        <div>
+          <div class="detail-list">
+            <div class="detail-item white"><div class="d-dot gold"></div><strong style="color:var(--white)">Chef labour included</strong> in villa rate. You pay groceries at cost &mdash; receipts provided, no markup. Some villas add a 10% shopping fee.</div>
+            <div class="detail-item white"><div class="d-dot gold"></div><strong style="color:var(--white)">Meals:</strong> Typically 2 included (breakfast + dinner). Top PV villas offer 3 meals at 10BR level &mdash; confirm at booking.</div>
+            <div class="detail-item white"><div class="d-dot gold"></div><strong style="color:var(--white)">Hours:</strong> Morning shift ~7am&ndash;1pm and evening shift ~5pm&ndash;9pm. Afternoons self-service.</div>
+            <div class="detail-item white"><div class="d-dot gold"></div><strong style="color:var(--white)">Day off:</strong> Standard Sunday across Mexican villa properties. Arrange a restaurant night for that evening.</div>
+            <div class="detail-item white"><div class="d-dot gold"></div><strong style="color:var(--white)">Included in labour:</strong> Grocery shopping, full meal prep + service, kitchen cleanup, dietary customization.</div>
+            <div class="detail-item white"><div class="d-dot gold"></div><strong style="color:var(--white)">Not included:</strong> Groceries, all beverages including alcohol, gratuity (15&ndash;20% of grocery spend paid directly to staff).</div>
+            <div class="detail-item white"><div class="d-dot gold"></div><strong style="color:var(--white)">For 16 people:</strong> A second cook for dinner service is standard &mdash; usually included. Confirm at booking.</div>
+          </div>
+        </div>
+        <div>
+          <div class="info-box dark">
+            <div class="info-box-label">Food Cost Estimate &mdash; 3 Meals Daily</div>
+            <table class="budget-table">
+              <tr><td class="b-label">Breakfast ~$11 CAD/person</td><td class="b-val">$176/day</td></tr>
+              <tr><td class="b-label">Lunch ~$20 CAD/person</td><td class="b-val">$320/day</td></tr>
+              <tr><td class="b-label">Dinner ~$35 CAD/person</td><td class="b-val">$560/day</td></tr>
+              <tr><td class="b-label">Daily group total (16 guests)</td><td class="b-val">~$1,056/day</td></tr>
+              <tr><td class="b-total-label">7 nights, 3 meals/day</td><td class="b-total-val">~$7,400 CAD</td></tr>
+            </table>
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);margin-top:0.8rem;">Alcohol, coffee, specialty items extra. Gratuity ~15&ndash;20% of grocery spend paid directly to staff.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="s-teal">
+    <div class="wrap">
+      <div class="s-label white">Room &amp; Board Only &mdash; Excl. Flights</div>
+      <h2 class="s-title white">Budget <em>Comparison</em></h2>
+      <div class="divider gold"></div>
+      <div class="two-col">
+        <div>
+          <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal-lt);margin-bottom:1rem;">Puerto Vallarta / Punta Mita &mdash; 7 Nights</div>
+          <table class="budget-table">
+            <tr><td class="b-label">Villa rental &mdash; 10BR high season &times; 7 nights</td><td class="b-val">$26,400&ndash;38,900</td></tr>
+            <tr><td class="b-label">Chef service (included in villa rate)</td><td class="b-val">$0</td></tr>
+            <tr><td class="b-label">Groceries &mdash; 2 meals/day &times; 7 &times; 16</td><td class="b-val">~$3,100</td></tr>
+            <tr><td class="b-total-label">Total &mdash; room &amp; board</td><td class="b-total-val">~$29,500&ndash;42,000 CAD</td></tr>
+          </table>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:0.6rem;">Per person (16 guests): ~$1,845&ndash;2,625 CAD</div>
+        </div>
+        <div>
+          <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:1rem;">Manzanillo &mdash; 7 Nights</div>
+          <table class="budget-table">
+            <tr><td class="b-label">La Querencia + La Punta villa &times; 7 nights</td><td class="b-val">$11,120&ndash;18,070</td></tr>
+            <tr><td class="b-label">Cook service (included)</td><td class="b-val">$0</td></tr>
+            <tr><td class="b-label">Groceries &mdash; 2 meals/day &times; 7 &times; 16</td><td class="b-val">~$2,780</td></tr>
+            <tr><td class="b-total-label">Total &mdash; room &amp; board</td><td class="b-total-val">~$13,900&ndash;20,850 CAD</td></tr>
+          </table>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:0.6rem;">Per person (16 guests): ~$870&ndash;1,300 CAD</div>
+          <div style="font-size:0.72rem;color:var(--gold-lt);margin-top:0.4rem;">Saving vs. PV: ~$975&ndash;1,325 CAD/person</div>
+        </div>
+      </div>
+      <div style="font-size:0.7rem;color:rgba(255,255,255,0.25);margin-top:1.5rem;font-style:italic;">All figures in CAD at ~1.39 USD/CAD. Excursions, nightlife, and flights excluded.</div>
+    </div>
+  </div>
+
+  <!-- EXCURSIONS -->
+  <div class="s-dark">
+    <div class="wrap">
+      <div class="s-label white">Group Activities</div>
+      <h2 class="s-title white"><em>Excursions</em> Menu</h2>
+      <div class="divider gold"></div>
+      <div class="two-col">
+        <div>
+          <div style="font-size:0.62rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal-lt);margin-bottom:0.8rem;">Puerto Vallarta / Punta Mita</div>
+          <div class="exp-grid">
+            <div class="exp-item"><span class="exp-label">Whale Watching</span><div class="exp-desc">Humpbacks in Banderas Bay from Nov. Private charter 16 pax. ~$900&ndash;1,250 CAD.</div></div>
+            <div class="exp-item"><span class="exp-label">Marietas Islands</span><div class="exp-desc">UNESCO biosphere, hidden beach, private catamaran. ~$1,670&ndash;2,500 CAD.</div></div>
+            <div class="exp-item"><span class="exp-label">ATV / Off-road</span><div class="exp-desc">Sierra Madre foothills. Half-day. ~$210&ndash;250 CAD/person.</div></div>
+            <div class="exp-item"><span class="exp-label">Mezcal Tasting</span><div class="exp-desc">Expert-led at villa or distillery. ~$110&ndash;165 CAD/person.</div></div>
+            <div class="exp-item"><span class="exp-label">Sayulita Day Trip</span><div class="exp-desc">Surf town, street food, mezcal bars. Best half-day from Punta Mita.</div></div>
+            <div class="exp-item"><span class="exp-label">Spa Day</span><div class="exp-desc">Mobile team at villa, 8 simultaneous treatments. Or Four Seasons day spa.</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.62rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:0.8rem;">Manzanillo</div>
+          <div class="exp-grid">
+            <div class="exp-item"><span class="exp-label">Sportfishing &#9733;</span><div class="exp-desc">World-class sailfish. November = peak season. Charter for 8 ~$840&ndash;1,250 CAD.</div></div>
+            <div class="exp-item"><span class="exp-label">ATV / Coast</span><div class="exp-desc">Pacific coastal trails and jungle terrain. Guided half-day.</div></div>
+            <div class="exp-item"><span class="exp-label">Local Food Tour</span><div class="exp-desc">Local contact curates: aguachile, tostadas, markets. Insider access only.</div></div>
+            <div class="exp-item"><span class="exp-label">Snorkel + Dive</span><div class="exp-desc">Santiago Peninsula reefs and sunken cargo ship. Kayak from Las Hadas area.</div></div>
+            <div class="exp-item"><span class="exp-label">Golf</span><div class="exp-desc">Las Hadas El Coraz&oacute;n + Santiago Country Club. Well-regarded courses.</div></div>
+            <div class="exp-item"><span class="exp-label">Spa</span><div class="exp-desc">In-villa team via La Querencia concierge, or Las Hadas resort spa.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION NIGHT HOST -->
+  <div class="s-ink">
+    <div class="wrap">
+      <div class="s-label gold">Milestone Celebration &mdash; Your Tab</div>
+      <h2 class="s-title white">The <em>Celebration Night</em></h2>
+      <div class="divider gold"></div>
+      <p class="s-body white">Hosted by you for the group. Here's the full run of show and all entertainment options.</p>
+      <div class="timeline" style="margin-bottom:3rem;">
+        <div class="timeline-item">
+          <div class="t-time">6:30 PM</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">Pre-Drinks at the Villa</div><div class="t-desc">Villa chef + hired bartender set up welcome drinks at the pool. Signature cocktail named for the occasion in Spanish. 45 minutes, everyone gathers.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-time">7:15 PM</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">The Party Bus</div><div class="t-desc">Chartered decorated minibus &mdash; LED lights, curated playlist, drinks on board. 15&ndash;20 min to the restaurant. Arrival as a group of 16 is part of the theatre.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-time">8:00 PM</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">Private Dining &mdash; Pacifica del Mar</div><div class="t-desc">5 private areas, custom menus, celebratory events a speciality. Pre-set menu: aguachile + tostadas, lobster bisque, grilled whole Pacific fish + filet. Guided mezcal tasting as a dinner course (20 min, 4&ndash;5 pours). Personalised menu card per guest. Open bar negotiated at flat per-head rate.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-time">10:30 PM</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">Party Bus Return</div><div class="t-desc">Vehicle waiting. Drinks on board. Music up for the return leg.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-time">11:00 PM</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">Mariachi Arrival &mdash; Villa</div><div class="t-desc">5-piece mariachi greets the party bus return at the villa gates. 45&ndash;60 minutes. Theatrical, authentic, and an immediate wow moment. Source via manzanillopartyrentals.com or local contact.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-time">Midnight</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">Jazz Quartet + Cocktail Hour</div><div class="t-desc">Mariachi wraps, jazz quartet transitions in. Saxophone, piano, bass &mdash; Latin standards. Private bartender running a proper cocktail station at the pool. Sets sophisticated atmosphere as people settle in.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-time">1:00 AM</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">Fire Dancers &mdash; Poolside Show</div><div class="t-desc">2-person fire show, 25&ndash;30 min. Spinning, eating, acrobatics. Most visually spectacular moment of the night. Book via villa concierge or local operator &mdash; 3&ndash;6 months notice.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-time">1:30 AM</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">Optional: Cabaret / Burlesque Act</div><div class="t-desc">Latin cabaret performers from Guadalajara (3 hrs). 20&ndash;30 min choreographed set. Sophisticated and theatrical. Source via Guadalajara entertainment agency or Scarlett Entertainment (scarlettentertainment.com). Book 12+ months ahead. ~$2,085&ndash;4,170 CAD including travel.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-time">2:00 AM+</div>
+          <div class="t-line"></div>
+          <div class="t-content"><div class="t-title">DJ / Playlist + Late Night Tacos</div><div class="t-desc">DJ or curated playlist &mdash; whatever music the group wants to dance to. Villa chef sets up late-night taco station: al pastor, quesadillas, elotes. Non-negotiable. Everyone loves tacos at 2am.</div></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="info-box dark">
+            <div class="info-box-label rust">Celebration Night &mdash; Your Tab (CAD)</div>
+            <table class="budget-table">
+              <tr><td class="b-label">Pacifica del Mar &mdash; private dining + open bar, 16</td><td class="b-val">$4,865&ndash;7,645</td></tr>
+              <tr><td class="b-label">Party bus &mdash; decorated, both legs</td><td class="b-val">$280&ndash;560</td></tr>
+              <tr><td class="b-label">Mariachi band &mdash; 45&ndash;60 min</td><td class="b-val">$560&ndash;975</td></tr>
+              <tr><td class="b-label">Jazz quartet &mdash; 90 min</td><td class="b-val">$975&ndash;1,950</td></tr>
+              <tr><td class="b-label">Fire dancers &mdash; 25&ndash;30 min</td><td class="b-val">$695&ndash;1,250</td></tr>
+              <tr><td class="b-label">Private bartender &mdash; evening</td><td class="b-val">$195&ndash;390</td></tr>
+              <tr><td class="b-label">Villa d&eacute;cor &mdash; lights, candles, setup</td><td class="b-val">$390&ndash;780</td></tr>
+              <tr><td class="b-label">Mezcal tasting during dinner</td><td class="b-val">$585&ndash;975</td></tr>
+              <tr><td class="b-label">Late-night taco station</td><td class="b-val">$390&ndash;585</td></tr>
+              <tr><td class="b-label">Optional: cabaret / burlesque act</td><td class="b-val">$2,085&ndash;4,170</td></tr>
+              <tr><td class="b-total-label">Total (without cabaret)</td><td class="b-total-val">~$9,035&ndash;14,110</td></tr>
+            </table>
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);margin-top:0.8rem;">Midpoint ~$11,500 CAD. ~$720 CAD/head for 16 guests on your tab.</div>
+          </div>
+        </div>
+        <div>
+          <div class="info-box dark" style="margin-bottom:1rem;">
+            <div class="info-box-label">Novel Touches</div>
+            <div class="detail-list">
+              <div class="detail-item white"><div class="d-dot gold"></div>Signature cocktail named in Spanish for the occasion &mdash; your local contact handles this</div>
+              <div class="detail-item white"><div class="d-dot gold"></div>Personalised menu card per guest &mdash; local calligrapher, costs almost nothing</div>
+              <div class="detail-item white"><div class="d-dot gold"></div>Message in a bottle &mdash; each guest writes one sentence before dinner. Sealed, given to you at end of night.</div>
+              <div class="detail-item white"><div class="d-dot gold"></div>Mezcalero as a dinner course &mdash; shared group ritual, more memorable than an open bar throughout</div>
+            </div>
+          </div>
+          <div class="info-box dark">
+            <div class="info-box-label">Sourcing</div>
+            <div class="detail-list">
+              <div class="detail-item white"><div class="d-dot gold"></div>Mariachi + jazz: manzanillopartyrentals.com or local contact. Colima city musicians (90 min away) also available.</div>
+              <div class="detail-item white"><div class="d-dot gold"></div>Fire dancers: villa concierge. 3&ndash;6 months notice for quality performers.</div>
+              <div class="detail-item white"><div class="d-dot gold"></div>Cabaret: Guadalajara agency or Scarlett Entertainment. 12+ months ahead required.</div>
+              <div class="detail-item white"><div class="d-dot gold"></div>Pacifica del Mar: pacificadelmar.com &mdash; contact group sales for 16-person custom enquiry.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="s-cream">
+    <div class="wrap">
+      <div class="s-label">Action Items</div>
+      <h2 class="s-title"><em>Next Steps</em></h2>
+      <div class="divider"></div>
+      <div class="two-col">
+        <div>
+          <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);margin-bottom:0.8rem;">If choosing Puerto Vallarta</div>
+          <div class="checklist">
+            <div class="check-item"><div class="check-box"></div>Contact Villa Experience or Agave Villas with group size, dates, and budget range</div>
+            <div class="check-item"><div class="check-box"></div>Request shortlist of 10BR properties or main villa + casita combos with tiered pricing</div>
+            <div class="check-item"><div class="check-box"></div>Enquire to Imanta Resort for 16-suite buyout pricing (imantaresorts.com)</div>
+            <div class="check-item"><div class="check-box"></div>Enquire to Casita Mia de Mita for full buyout all-inclusive rate</div>
+            <div class="check-item"><div class="check-box"></div>Confirm Porter Airlines YOW&rarr;PVR seasonal availability for Nov 2028</div>
+            <div class="check-item"><div class="check-box"></div>Lock property with 50% deposit 12&ndash;18 months out</div>
+            <div class="check-item"><div class="check-box"></div>Book celebration night entertainment 6&ndash;12 months ahead</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#8B4513;margin-bottom:0.8rem;">If choosing Manzanillo</div>
+          <div class="checklist">
+            <div class="check-item"><div class="check-box"></div>Connect with local contact &mdash; get their read on best current villas for 16 guests</div>
+            <div class="check-item"><div class="check-box"></div>Enquire to Villa La Querencia directly (villalaquerencia.com)</div>
+            <div class="check-item"><div class="check-box"></div>Browse La Punta community villas (lapuntavillas.com)</div>
+            <div class="check-item"><div class="check-box"></div>Verify WestJet YYC&rarr;ZLO seasonal service for Nov 2028</div>
+            <div class="check-item"><div class="check-box"></div>Assess Ottawa guests' comfort with connection routing</div>
+            <div class="check-item"><div class="check-box"></div>Ask local contact for best Guadalajara entertainment agency</div>
+            <div class="check-item"><div class="check-box"></div>Present group with budget comparison &mdash; MZ saves ~$975&ndash;1,325 CAD/person</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand">Mexico <span>2028</span> &mdash; Planning View</div>
+    <div class="footer-note">Private &middot; Host Reference</div>
+  </footer>
+</body>
+</html>
